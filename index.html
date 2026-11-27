@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maison Belle — a premium beauty salon website template." />
+  <title>Maison Belle | Beauty & Wellness</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f8f5ef;
+      --white: #fffdf9;
+      --ink: #28251f;
+      --muted: #777168;
+      --gold: #b69a68;
+      --line: #e8e0d5;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 620px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font: 500 clamp(34px, 5vw, 52px)/1.15 var(--serif);
+      margin: 14px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: auto;
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 25px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button-light {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button-light:hover {
+      background: var(--ink);
+      color: white;
+    }
+
+    /* Navigation */
+
+    .topbar {
+      background: var(--ink);
+      color: #f8f5ef;
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font: 500 26px var(--serif);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-book {
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 25px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 620px;
+      background: var(--white);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 70px max(5vw, calc((100vw - 1160px) / 2));
+      padding-right: 45px;
+    }
+
+    .hero h1 {
+      font: 500 clamp(44px, 6vw, 76px)/1.08 var(--serif);
+      margin: 22px 0;
+      max-width: 560px;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .hero-content > p {
+      color: var(--muted);
+      max-width: 420px;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-image {
+      min-height: 500px;
+      background:
+        linear-gradient(to bottom, transparent 65%, rgba(0,0,0,.15)),
+        url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    }
+
+    .hero-note {
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .about-image {
+      height: 520px;
+      background: url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85")
+        center/cover;
+    }
+
+    .about-copy h2 {
+      font: 500 clamp(34px, 4vw, 48px)/1.15 var(--serif);
+      margin: 18px 0;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      font: italic 28px var(--serif);
+      color: var(--gold);
+      margin: 28px 0;
+    }
+
+    /* Services */
+
+    .services {
+      background: var(--white);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      transition: transform .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card img {
+      height: 230px;
+    }
+
+    .service-info {
+      padding: 25px;
+    }
+
+    .service-info h3 {
+      font: 500 25px var(--serif);
+      margin-bottom: 8px;
+    }
+
+    .service-info p {
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 42px;
+    }
+
+    .service-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+      padding-top: 16px;
+      font-size: 12px;
+    }
+
+    .service-bottom strong {
+      color: var(--gold);
+      font-size: 15px;
+    }
+
+    /* Gallery */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-grid img {
+      height: 280px;
+      transition: transform .3s;
+    }
+
+    .gallery-grid a {
+      overflow: hidden;
+    }
+
+    .gallery-grid a:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Testimonial */
+
+    .testimonial {
+      background: #eae2d6;
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .quote-mark {
+      font: 70px var(--serif);
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .testimonial blockquote {
+      max-width: 700px;
+      margin: 15px auto 25px;
+      font: 400 clamp(24px, 4vw, 38px)/1.35 var(--serif);
+    }
+
+    .testimonial p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Booking */
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .booking-copy h2 {
+      font: 500 46px/1.15 var(--serif);
+      margin: 16px 0;
+    }
+
+    .booking-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .contact-line {
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .booking-form {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 35px;
+    }
+
+    .booking-form h3 {
+      font: 30px var(--serif);
+      margin-bottom: 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .field.full {
+      grid-column: 1/-1;
+    }
+
+    .field label {
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      outline: none;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-message {
+      font-size: 13px;
+      margin-top: 15px;
+      color: #55704b;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: #c0b9ad;
+      max-width: 320px;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    footer h4 {
+      font: 22px var(--serif);
+      margin-bottom: 15px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li, footer a {
+      color: #c0b9ad;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      border-top: 1px solid #48443d;
+      padding-top: 20px;
+      color: #aaa397;
+      font-size: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 60px 7%;
+      }
+
+      .about-grid {
+        gap: 35px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .booking-grid {
+        gap: 35px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .section {
+        padding: 70px 0;
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 25px 5%;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-book {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding: 65px 7%;
+      }
+
+      .hero-image {
+        min-height: 360px;
+      }
+
+      .about-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        height: 380px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card img {
+        height: 260px;
+      }
+
+      .gallery-grid img {
+        height: 190px;
+      }
+
+      .booking-form {
+        padding: 23px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    A LITTLE MOMENT OF BEAUTY — YOUR TIME, YOUR RITUAL
+  </div>
+
+  <header>
+    <nav class="navbar container">
+      <a class="logo" href="#home">MAISON <span>BELLE</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="nav-book" href="#contact">Book a Visit</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">Beauty. Balance. You.</span>
+
+        <h1>Your beauty,<br><em>beautifully</em> cared for.</h1>
+
+        <p>
+          Discover a thoughtful approach to beauty and wellness.
+          A calm space, expert care, and little moments made just for you.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#services" class="button">Explore Services</a>
+          <a href="#about" class="button button-light">Our Story</a>
+        </div>
+
+        <div class="hero-note">
+          A BEAUTY EXPERIENCE DESIGNED AROUND YOU
+        </div>
+      </div>
+
+      <div class="hero-image" role="img"
+        aria-label="Elegant beauty salon interior"></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image" role="img"
+          aria-label="Beauty professional at work"></div>
+
+        <div class="about-copy">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2>Beauty begins with feeling <em>beautiful.</em></h2>
+
+          <p>
+            At Maison Belle, we believe beauty is personal.
+            Our approach combines thoughtful treatments,
+            a welcoming atmosphere, and attention to every detail.
+          </p>
+
+          <p>
+            From your first visit to your next little ritual,
+            we're here to help you enjoy a moment of care.
+          </p>
+
+          <div class="signature">With love, Maison Belle</div>
+
+          <a href="#contact" class="button button-light">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Our Services</span>
+          <h2>A little luxury, just for you.</h2>
+          <p>
+            Explore our signature treatments and find
+            the perfect moment to unwind.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
+              alt="Hair styling treatment"
+              loading="lazy">
+
+            <div class="service-info">
+              <h3>Hair Styling</h3>
+              <p>Beautiful styles with a personal touch.</p>
+              <div class="service-bottom">
+                <span>60–90 min</span>
+                <strong>₦25,000</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80"
+              alt="Manicure and nail care"
+              loading="lazy">
+
+            <div class="service-info">
+              <h3>Nail Care</h3>
+              <p>Polished details and gentle care.</p>
+              <div class="service-bottom">
+                <span>45–60 min</span>
+                <strong>₦15,000</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
+              alt="Relaxing facial treatment"
+              loading="lazy">
+
+            <div class="service-info">
+              <h3>Facial Ritual</h3>
+              <p>A refreshing moment for your skin.</p>
+              <div class="service-bottom">
+                <span>50 min</span>
+                <strong>₦20,000</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">The Maison Experience</span>
+          <h2>Moments of beauty.</h2>
+          <p>A glimpse into our world of calm, care, and creativity.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="#contact">
+            <img
+              src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80"
+              alt="Salon styling space" loading="lazy">
+          </a>
+
+          <a href="#contact">
+            <img
+              src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=700&q=80"
+              alt="Beauty and skincare products" loading="lazy">
+          </a>
+
+          <a href="#contact">
+            <img
+              src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=80"
+              alt="Nail care detail" loading="lazy">
+          </a>
+
+          <a href="#contact">
+            <img
+              src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80"
+              alt="Beauty salon interior" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial">
+      <div class="container">
+        <div class="quote-mark">“</div>
+        <blockquote>
+          A beautiful space to slow down, feel cared for,
+          and leave feeling refreshed.
+        </blockquote>
+        <p>Maison Belle — Brand Philosophy</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <span class="eyebrow">Your Next Visit</span>
+          <h2>Make a little time for yourself.</h2>
+
+          <p>
+            Have a question or want to request an appointment?
+            Send us a message and we'll be happy to help.
+          </p>
+
+          <div class="contact-line">
+            <strong>Visit</strong><br>
+            Your Salon Address
+          </div>
+
+          <div class="contact-line">
+            <strong>Call</strong><br>
+            +234 000 000 0000
+          </div>
+
+          <div class="contact-line">
+            <strong>Hours</strong><br>
+            Monday – Saturday · 9 AM – 6 PM
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <h3>Appointment Request</h3>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" required
+                placeholder="Full name">
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required
+                placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <label for="service">Choose a Service</label>
+              <select id="service" name="service" required>
+                <option value="">Select service</option>
+                <option>Hair Styling</option>
+                <option>Nail Care</option>
+                <option>Facial Ritual</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="date">Preferred Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+
+            <div class="field full">
+              <label for="message">Additional Notes</label>
+              <textarea id="message" name="message"
+                placeholder="Tell us anything you'd like us to know"></textarea>
+            </div>
+          </div>
+
+          <button class="button" type="submit">
+            Send Request
+          </button>
+
+          <p class="form-message" id="formMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#home">MAISON <span>BELLE</span></a>
+          <p>
+            A thoughtful beauty experience.
+            Your time, your ritual, your moment.
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Appointment</a></li>
+            <li><a href="#home">Instagram: @yourbrand</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>© <span id="year"></span> Maison Belle. All rights reserved.</span>
+        <span>Beauty in every detail.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close mobile menu after selecting a link
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Set footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Prevent choosing a date in the past
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    const localDate = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    dateInput.min = localDate;
+
+    // Demo appointment form
+    const bookingForm = document.getElementById("bookingForm");
+    const formMessage = document.getElementById("formMessage");
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+      }
+
+      formMessage.textContent =
+        "Thank you! This is a demo form. Connect a form service to receive real appointment requests.";
+
+      bookingForm.reset();
+      dateInput.min = localDate;
+    });
+  </script>
+</body>
+</html>
